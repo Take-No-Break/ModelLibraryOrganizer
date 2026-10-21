@@ -12,13 +12,13 @@ Browse your downloaded LoRA and checkpoint models, see available preview images,
 
 | Area | Features |
 | --- | --- |
-| [Models](#organize-a-model-library) | Recursively scan supported files; calculate full SHA-256; match public sources; inspect model types and families; review unidentified files. |
-| [Organization](#organize-a-model-library) | Choose type/category or provider → creator → type → family layouts; review moves and hardlinks; create required folders when approved changes run. |
+| [Models](#organize-a-model-library) | Recursively scan supported files; calculate full SHA-256; match public sources; inspect model types and base model families; review unidentified files. |
+| [Organization](#organize-a-model-library) | Choose model type → purpose → base model family, or provider → creator → model type → base model family layouts; review moves and hardlinks; create required folders when approved changes run. |
 | [Model inspection](#preview-a-model) | View available descriptions, trigger words, source links and preview images inside the app; resize preview panes. |
 | [Inspection tools](#updates-authors-and-trigger-words) | Check newer versions, copy trigger words, browse local models by author and compare version descriptions. |
 | [Image model lookup](#find-models-used-in-an-image) | Match supported generation metadata against scanned files; images without metadata cannot identify models. |
 | [Compatibility](#compatibility) | Compare LoRA → Checkpoint or Checkpoint → LoRA using base model families; save manual pair assessments. |
-| [Source TXT](#model-source-txt) | Create readable model information files with available trigger words, source, type, family and hash; choose optional fields or update existing generated notes with backups. |
+| [Source TXT](#model-source-txt) | Create readable model information files with available trigger words, source, model type, base model family and hash; choose optional fields or update existing generated notes with backups. |
 | [Image to Text](#image-to-text) | Export Combined or Expanded ComfyUI workflows, install/update required custom nodes, or run against a local ComfyUI server. |
 | [Edit Text](#edit-text) | Inspect image/TXT pairs or standalone TXT; edit individual captions or bulk prepend, append, remove, replace and wrap text. |
 | [Tag editor](#tag-editor) | Browse image thumbnails and compact tags; search, filter, sort tag counts, select tags, insert/remove tags in bulk and save reviewed edits. |
@@ -42,7 +42,16 @@ Use an AI assistant to guide you through this repository or README: [Complete co
 
 ## Organize a model library
 
+![Models workflow: unorganized Shared → MLO → organized Shared, with optional selection for other ComfyUI instances](docs/diagrams/mlo-shared-workflow.png)
+
+Use the organized Shared library as it is, or scan it again and select the models needed for another ComfyUI instance. **Local moves require the same drive and change the original paths. Cloud upload or sync is a separate operation.**
+
+<details>
+<summary>View the application screen</summary>
+
 ![Models: file types, families and proposed destinations](docs/screenshots/models.jpg)
+
+</details>
 
 
 1. Choose a **scan folder** containing downloaded models. Subfolders are included.
@@ -73,7 +82,14 @@ SeaArt and Tensor.Art are not automatically queried: this app has no verified re
 
 ### Preview a model
 
+![Preview workflow: scan a folder → filter and select → read model details → browse available public previews](docs/diagrams/mlo-preview-workflow.png)
+
+<details>
+<summary>View the application screen</summary>
+
 ![Preview: model list, source information and image](docs/screenshots/preview.jpg)
+
+</details>
 
 1. Open **Model inspection → Preview** and scan your model folder.
 2. Combine **Base model family**, **Model type** and **Filename search** to narrow the list. The filename heading sorts A–Z; the family heading can reverse its order.
@@ -102,6 +118,8 @@ An ordinary PNG without generation metadata cannot reveal models from appearance
 
 ### Compatibility
 
+![Compatibility workflow: scan both model folders, choose either comparison direction, then review base-family estimates](docs/diagrams/mlo-compatibility-workflow.png)
+
 1. Open **Model inspection → Compatibility**, choose checkpoint and LoRA folders, and scan them.
 2. Choose **LoRA → Checkpoint** to compare one LoRA with checkpoint/diffusion models, or **Checkpoint → LoRA** to compare one checkpoint with LoRAs.
 3. Select the model. **Green** = same base model family, **yellow** = related SDXL families, **gray** = different or unknown.
@@ -124,9 +142,16 @@ Create and edit image captions for LoRA or checkpoint training datasets. Image t
 
 ### Image to Text
 
+![Image to Text workflow: install nodes once, select images and a model, run or export to ComfyUI, then save image hardlinks and TXT](docs/diagrams/mlo-image-to-text-workflow.png)
+
 The adapters currently implemented in this project are **PixAI, JoyCaption, CL Tagger and Taggerine**; this is not a list of every Image to Text model available. Select your model directory in **Image to Text model folder**, then select the matching adapter in **Model**. Use a complete model bundle with the files required by that adapter. A standalone or arbitrary `.safetensors` file is not sufficient. Other architectures need a compatible adapter implementation and may fail to load. Threshold settings are adapter-specific and may not apply to a different model. Weights and model dependencies must be installed separately. PixAI executes Python supplied in the selected model bundle inside ComfyUI. Use trusted model bundles; source identification alone does not verify their code.
 
+<details>
+<summary>View the application screen</summary>
+
 ![Image to Text: model settings and workflow preview](docs/screenshots/image-to-text.jpg)
+
+</details>
 
 ### Set up custom nodes once
 
@@ -144,7 +169,7 @@ Manual ZIP setup: extract **Save required custom nodes** so the entry file is at
 1. Choose the image folder, model adapter and complete model folder.
 2. Set the relevant thresholds or prompt. Check the automatic save location.
 3. For direct execution, click **Check connection**, then **Run in ComfyUI and save image hardlinks + TXT**.
-4. Alternatively, choose **Combined** or **Expanded**, enable **Save matching TXT in ComfyUI** if needed, and click **Save ComfyUI workflow template**. Open that JSON in ComfyUI and run it there.
+4. Alternatively, choose **Combined** or **Expanded**, enable **Save matching TXT in ComfyUI** to write captions, and click **Save ComfyUI workflow template**. Open that JSON in ComfyUI and run it there.
 
 **Workflow template** = editable visual graph. **Required custom nodes** = code that makes those nodes work. Exporting either file alone does not analyze images or save captions.
 
@@ -164,21 +189,39 @@ Old exported workflows with an empty output setting may write TXT beside the ori
 
 ## Edit Text
 
+![Edit Text workflow: open a dataset, choose single-caption or batch editing, then save TXT with backups](docs/diagrams/mlo-edit-text-workflow.png)
+
+<details>
+<summary>View the application screen</summary>
+
 ![Text editor: image list, preview and editable caption](docs/screenshots/text-editor.jpg)
+
+</details>
 
 1. Choose a dataset folder; its image/TXT list loads automatically.
 2. Select an image/TXT pair, preview the image and edit the caption on the right.
 3. For batch edits, select several files and choose wrap, prepend, append, remove or replace, then **Preview changes**.
 4. Save the current TXT or approve the batch review. Originals are backed up; conflicting external edits block saving.
 
+Use **Undo TXT changes** in Edit Text to restore a caption-edit backup. This is separate from model move history.
+
 ### Tag editor
 
+![Tag editor workflow: open a folder → filter images → choose editing scope → Save All and review → saved TXT and backups](docs/diagrams/mlo-tag-editor-workflow.png)
+
+<details>
+<summary>View the application screen</summary>
+
 ![Tag editor: thumbnails, tag statistics and caption tags](docs/screenshots/tag-editor.jpg)
+
+</details>
 
 1. Click **Open Folder** and browse the thumbnails on the left.
 2. Sort tag counts, search or select a tag to filter matching images.
 3. Click caption tags to edit them, or use bulk insertion/removal with the **Selected / Filtered / All** scope.
 4. Click **Save All**, review the changes and confirm saving.
+
+**Save All** reviews pending changes across all loaded records, including images hidden by a filter.
 
 Counts show how many caption files use a tag, not AI confidence. Category filters use local keyword rules. Edits remain pending until saved. Wrapping a term in `< >` does not train an Embedding; match your trainer's token settings.
 

@@ -42,7 +42,16 @@
 
 ## 整理模型库
 
+![扫描整理共享模型，再按需配置到不同用途的 ComfyUI 实例](docs/diagrams/mlo-shared-workflow.png)
+
+先整理共享模型目录，即可作为共享模型库使用；也可按需将模型放到不同用途的 ComfyUI 实例。应用的本地移动限于同一驱动器，云端上传或同步是另外的操作。
+
+<details>
+<summary>实际界面</summary>
+
 ![模型列表：类型、家族及建议目标位置](docs/screenshots/models.jpg)
+
+</details>
 
 1. 选择包含下载模型的 **Scan folder**。扫描包括子目录。
 2. 选择目标 **models folder**，例如 `ComfyUI/models` 或已配置的共享模型目录。请选择实际的 models 目录，而非 ComfyUI 程序根目录。
@@ -72,7 +81,16 @@ SeaArt 和 Tensor.Art 不会被自动查询：本应用没有经过验证的反�
 
 ### 模型预览
 
+![扫描目录、筛选模型、阅读模型信息和切换预览图片](docs/diagrams/mlo-preview-workflow.png)
+
+筛选本地模型，在同一界面查看可获取的描述、触发词和图片。
+
+<details>
+<summary>实际界面</summary>
+
 ![预览：模型列表、来源信息和图片](docs/screenshots/preview.jpg)
+
+</details>
 
 1. 在 **Model inspection → Preview** 扫描模型目录。
 2. 组合 **Base model family**、**Model type** 和 **Filename search** 筛选列表。文件名标题按 A–Z 排序；系列标题可以切换排序方向。
@@ -101,6 +119,10 @@ SeaArt 和 Tensor.Art 不会被自动查询：本应用没有经过验证的反�
 
 ### 兼容性
 
+![选择 LoRA 或检查点，与另一类型的全部候选比较基础模型系列](docs/diagrams/mlo-compatibility-workflow.png)
+
+可以从 LoRA 或检查点任一方向出发，批量比较另一类型的候选。
+
 1. 在 **Model inspection → Compatibility** 选择检查点和 LoRA 目录并扫描。
 2. 选择 **LoRA → Checkpoint**，将一个 LoRA 与检查点或扩散模型比较；或选择 **Checkpoint → LoRA**，将一个检查点与多个 LoRA 比较。
 3. 选择模型。**绿色**为同一基础模型系列，**黄色**为相关 SDXL 系列，**灰色**为不同或未知系列。
@@ -123,9 +145,18 @@ SeaArt 和 Tensor.Art 不会被自动查询：本应用没有经过验证的反�
 
 ### Image to Text
 
+![安装节点，在 ComfyUI 中生成图片描述并保存 TXT 和图片硬链接](docs/diagrams/mlo-image-to-text-workflow.png)
+
+首次安装节点，再选择图片、完整模型和设置。可由应用提交执行，或导出工作流 JSON 后在 ComfyUI 中运行。
+
 本项目目前实现的适配器为 **PixAI、JoyCaption、CL Tagger 和 Taggerine**，并非所有 Image to Text 模型的完整列表。在 **Image to Text model folder** 选择模型目录，再在 **Model** 选择对应适配器。需要包含该适配器所需文件的完整模型包，单个或任意 `.safetensors` 文件并不足够。其他架构需要兼容适配器的实现，否则可能加载失败。阈值设置因适配器而异，可能不适用于其他模型。权重和依赖项需另行安装。 PixAI在ComfyUI中执行所选模型包内的Python。只使用可信模型包；来源匹配并不验证代码安全性。
 
+<details>
+<summary>实际界面</summary>
+
 ![Image to Text：模型设置和工作流预览](docs/screenshots/image-to-text.jpg)
+
+</details>
 
 ### 首次设置自定义节点
 
@@ -143,7 +174,7 @@ SeaArt 和 Tensor.Art 不会被自动查询：本应用没有经过验证的反�
 1. 选择图片目录、模型适配器及完整模型目录。
 2. 设置对应阈值或提示词，确认自动保存位置。
 3. 直接执行时，点击 **Check connection**，然后点击 **Run in ComfyUI and save image hardlinks + TXT**。
-4. 导出时选择 **Combined** 或 **Expanded**，按需启用 **Save matching TXT in ComfyUI**，点击 **Save ComfyUI workflow template**。在 ComfyUI 中打开 JSON 并运行。
+4. 导出时选择 **Combined** 或 **Expanded**，要保存描述 TXT，请启用 **Save matching TXT in ComfyUI**，然后点击 **Save ComfyUI workflow template**。在 ComfyUI 中打开 JSON 并运行。
 
 **工作流模板**是可编辑的可视化节点图；**所需自定义节点**是让节点工作的代码。仅导出文件不会分析图片或保存文本。
 
@@ -163,21 +194,41 @@ Images/
 
 ## Edit Text
 
+![单独或批量编辑描述，审核保存并按需恢复 TXT 备份](docs/diagrams/mlo-edit-text-workflow.png)
+
+编辑一个描述，或对多个 TXT 应用相同操作，确认内容后保存。
+
+<details>
+<summary>实际界面</summary>
+
 ![文本编辑：图片列表、预览及可编辑文本](docs/screenshots/text-editor.jpg)
+
+</details>
 
 1. 选择数据集目录，自动加载图片和 TXT 列表。
 2. 选择图片与 TXT 配对，查看图片并在右侧编辑文本。
 3. 批量编辑时选择多个文件，选择包裹、前置、追加、删除或替换，然后点击 **Preview changes**。
 4. 保存当前 TXT，或批准批量审核。原文件会备份；外部编辑发生冲突时会阻止保存。
 
+使用 **Undo TXT changes** 从编辑备份恢复已保存的修改。图片不会被修改。
+
 ### Tag editor
 
+![筛选图片，选择范围并编辑标签，审核所有待保存变更后保存](docs/diagrams/mlo-tag-editor-workflow.png)
+
+结合缩略图和标签编辑，通过 Selected、Filtered 或 All 选择批量操作范围。
+
+<details>
+<summary>实际界面</summary>
+
 ![标签编辑：缩略图、标签统计和图片标签](docs/screenshots/tag-editor.jpg)
+
+</details>
 
 1. 点击 **Open Folder**，浏览左侧缩略图。
 2. 按标签出现次数排序、搜索，或选择标签筛选匹配图片。
 3. 点击文本标签进行编辑，或按 **Selected / Filtered / All** 范围批量插入和删除。
-4. 点击 **Save All**，审核变更后确认保存。
+4. 点击 **Save All**，审核变更后确认保存。范围包括所有已加载记录的待保存修改，也包括被筛选隐藏的文件。
 
 数值表示使用标签的文本文件数量，不是 AI 置信度。类别筛选使用本地关键词规则。编辑内容在保存前保持未保存状态。用 `< >` 包裹词语不会训练 Embedding；请与训练工具的 token 设置保持一致。
 
