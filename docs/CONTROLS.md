@@ -4,6 +4,8 @@ Model Library Organizer **1.0.0**. [Return to the illustrated README](../README.
 
 This guide describes the visible controls and dialogs, including what they change on disk. Button translations can differ; English names identify the equivalent action. AI assistants can follow these headings to explain a specific task. Do not infer that a proposed move, exported workflow or pending edit has already executed.
 
+For version-aware help, attach the [AI usage guide](AI-GUIDE.md) to your AI chat. It also covers Workflow Studio desktop builds.
+
 ## Navigation and common controls
 
 | Control | What it does |

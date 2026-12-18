@@ -26,7 +26,9 @@
 
 **LoRA / Checkpointの学習準備：** Image to Text、Edit Text、Tag editorでデータセットのテキストを作成・編集します。配布元TXTはダウンロードしたモデルの情報メモです。このアプリは学習データを準備します。LoRA・Embeddingの学習や画像生成そのものは行いません。
 
-AIアシスタントにこのリポジトリやREADMEの使い方を案内してもらえます：[全操作ガイド（英語）](docs/CONTROLS.md)。
+[AIに渡す使い方ガイド](docs/AI-GUIDE.md)をAIチャットに添付し、MLOのバージョン、表示言語、やりたいことを伝えてください。[操作リファレンス](docs/CONTROLS.md)。
+
+上のWindowsダウンロードは公開版 v1.0.0 です。「画像生成」タブがある手元のビルドでは、ノード内の編集、JSON保存、ローカル生成キューの操作を[Workflow Studioのガイド](docs/AI-GUIDE.md#workflow-studio-desktop-builds)で確認できます。
 
 ## Windowsへの導入
 

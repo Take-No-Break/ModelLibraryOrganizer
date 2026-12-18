@@ -26,7 +26,9 @@
 
 **LoRA / Checkpoint 训练准备：** Image to Text、Edit Text 和 Tag editor 用于创建和编辑数据集文本；来源 TXT 用于记录下载模型的信息。本应用用于准备训练数据，不直接训练 LoRA 或 Embedding，也不生成图片。
 
-使用 AI 助手了解本仓库或 README：[完整操作参考（英文）](docs/CONTROLS.md)。
+将 [AI 使用指南](docs/AI-GUIDE.md) 附加到 AI 聊天中，并告诉它 MLO 的版本、界面语言和操作目标。[完整操作参考](docs/CONTROLS.md)。
+
+顶部 Windows 下载为公开版 v1.0.0。如果你的桌面版本中有 **画像生成** 标签，请参阅 [Workflow Studio 指南](docs/AI-GUIDE.md#workflow-studio-desktop-builds)，了解节点内编辑、JSON 保存和本地生成队列。
 
 ## Windows 安装
 

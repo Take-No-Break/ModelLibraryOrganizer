@@ -26,7 +26,9 @@ Browse your downloaded LoRA and checkpoint models, see available preview images,
 
 **LoRA / Checkpoint training preparation:** Image to Text, Edit Text and Tag editor prepare and edit dataset captions. Source TXT documents downloaded models. The app prepares training data; it does not train LoRA/Embedding models or generate images itself.
 
-Use an AI assistant to guide you through this repository or README: [Complete control reference](docs/CONTROLS.md).
+Attach the [AI usage guide](docs/AI-GUIDE.md) to your AI chat and tell it your MLO version, interface language and goal. [Download Markdown](https://raw.githubusercontent.com/Take-No-Break/ModelLibraryOrganizer/main/docs/AI-GUIDE.md) · [Complete control reference](docs/CONTROLS.md).
+
+The Windows download above is the public v1.0.0 release. If your desktop build has **Image Generation / 画像生成**, see [Workflow Studio](docs/AI-GUIDE.md#workflow-studio-desktop-builds) for editing nodes, saving JSON and following the local generation queue.
 
 ## Install on Windows
 
