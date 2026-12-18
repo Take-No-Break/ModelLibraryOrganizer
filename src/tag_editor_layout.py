@@ -10,10 +10,19 @@ from responsive_controls import ControlFlow
 
 def build_editor(app):
  page=app.pages['tag_editor'];scale=max(1,page.winfo_fpixels('1i')/96)
+ from ai_help_ui import add_ai_help
+ help_bar=ttk.Frame(page);help_bar.pack(fill='x')
+ add_ai_help(help_bar,'Training data / Tag editor')
  style=ttk.Style();style.configure('Tag.Vertical.TScrollbar',background=theme.FIELD,troughcolor=theme.BG,bordercolor=theme.BG,arrowcolor=theme.MUTED)
  style.configure('Tag.TCombobox',font=('Segoe UI',8),fieldbackground=theme.FIELD,background=theme.FIELD,foreground=theme.TEXT,arrowcolor=theme.TEXT,bordercolor=theme.LINE,padding=3)
  style.map('Tag.TCombobox',fieldbackground=[('readonly',theme.FIELD)],foreground=[('readonly',theme.TEXT)],selectbackground=[('readonly',theme.FIELD)],selectforeground=[('readonly',theme.TEXT)])
- base=tk.Frame(page,bg=theme.BG);base.pack(fill='both',expand=True);app.tag_editor_surface=base
+ from i18n import tr
+ from workflow_text_editor import WorkflowEditor, TAB_TITLE
+ tabs=ttk.Notebook(page);tabs.pack(fill='both',expand=True)
+ base=tk.Frame(tabs,bg=theme.BG);tabs.add(base,text=tr('画像・学習用TXT'))
+ app.workflow_tags=WorkflowEditor(tabs,app.workflow_document,tags_first=True)
+ tabs.add(app.workflow_tags,text=tr(TAB_TITLE))
+ app.tag_editor_surface=base
  def frame(parent,bg=None):return tk.Frame(parent,bg=bg or parent.cget('bg'))
  def label(parent,text,muted=False):return tk.Label(parent,text=text,bg=parent.cget('bg'),fg=theme.MUTED if muted else theme.TEXT,font=('Segoe UI',8),anchor='w')
  def entry(parent,var,width=24):return tk.Entry(parent,textvariable=var,width=width,font=('Segoe UI',9),bg=theme.FIELD,fg=theme.TEXT,insertbackground=theme.TEXT,selectbackground=theme.SELECT,relief='flat',highlightthickness=1,highlightbackground=theme.FIELD,highlightcolor=theme.BLUE)

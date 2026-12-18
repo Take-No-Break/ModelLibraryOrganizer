@@ -1,10 +1,10 @@
 # Model Library Organizer
 
-**Windows · v1.0.0 · MITライセンス**
+**Windows · v1.0.48 · MITライセンス**
 
 [English](README.md) · **日本語** · [简体中文](README.ZH.md)
 
-[Windows版をダウンロード](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.0) · [画面プレビュー](#モデルライブラリを整理する) · [問題を報告](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
+[Windows版をダウンロード](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.48) · [画面プレビュー](#モデルライブラリを整理する) · [問題を報告](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
 
 ダウンロードしたLoRAやチェックポイントを一覧で確認し、プレビュー画像、公開トリガーワード、説明文をアプリ内で閲覧できます。公開APIで情報を取得するため、配布サイトを一つずつ開く手間を減らせます。モデルの識別・フォルダ整理、配布元TXTの作成、Image to Textワークフローの準備、学習用キャプションやタグの編集にも対応しています。
 
@@ -19,16 +19,24 @@
 | [画像のモデル照合](#画像から使用モデルを探す) | 対応する生成情報を調査済みファイルと照合。生成情報のない画像は判別できません。 |
 | [互換性](#互換性) | LoRAからチェックポイント、または逆方向にベースモデル系統を比較。組み合わせごとの手動評価を保存。 |
 | [配布元TXT](#モデルの配布元txt) | トリガーワード、配布元、種類、系統、ハッシュを読みやすいTXTに保存。追加項目の選択や、バックアップ付きの更新に対応。 |
+| [Workflow Studio](#workflow-studio) | ComfyUIのワークフローをプレビューし、必要なノードとモデルを照合。ローカルComfyUI用の生成計画も作成。 |
 | [Image to Text](#image-to-text) | 一体型・分解型のComfyUIワークフローを出力。必要なカスタムノードの導入・更新、ローカルComfyUIでの実行にも対応。 |
 | [Edit Text](#edit-text) | 画像とTXTの組、またはTXT単体を確認。個別編集、一括追加・削除・置換・括弧で囲む操作。 |
 | [Tag editor](#tag-editor) | サムネイルとコンパクトなタグ表示。検索、フィルター、使用数の並べ替え、一括挿入・削除、変更確認後の保存。 |
 | [調査結果と復元](#調査結果履歴と復元) | 操作結果、SHA-256による重複検出、移動履歴、復元可能な変更、対応ワークフローの参照修復を確認。 |
 
-**LoRA / Checkpointの学習準備：** Image to Text、Edit Text、Tag editorでデータセットのテキストを作成・編集します。配布元TXTはダウンロードしたモデルの情報メモです。このアプリは学習データを準備します。LoRA・Embeddingの学習や画像生成そのものは行いません。
+**LoRA / Checkpointの学習準備：** Image to Text、Edit Text、Tag editorでデータセットのテキストを作成・編集します。配布元TXTはダウンロードしたモデルの情報メモです。画像生成の計画はローカルのComfyUIで実行できます。
 
 [AIに渡す使い方ガイド](docs/AI-GUIDE.md)をAIチャットに添付し、MLOのバージョン、表示言語、やりたいことを伝えてください。[操作リファレンス](docs/CONTROLS.md)。
 
-上のWindowsダウンロードは公開版 v1.0.0 です。「画像生成」タブがある手元のビルドでは、ノード内の編集、JSON保存、ローカル生成キューの操作を[Workflow Studioのガイド](docs/AI-GUIDE.md#workflow-studio-desktop-builds)で確認できます。
+## Workflow Studio
+
+1. **画像生成 → Studio の設定**で、使用するComfyUIのURL、ワークフロー、モデル、出力先のフォルダーを指定して接続確認します。
+2. ComfyUIのJSONを開くか、**ワークフローを作成…**を選択します。初回の一覧は空です。
+3. **必要なノードとモデル…**で、接続先が認識しているノードと対応するローダーのモデルを確認します。OrganizerノードはStudioの設定から導入できます。
+4. ComfyUIで開く場合は**ワークフローJSON**、MLOで生成を実行する場合は**生成計画JSON**、確認済みのキャプションを開き直す場合は**解析レポートJSON**を保存します。
+
+[設定の詳細とAI用ガイド](docs/AI-GUIDE.md#workflow-studio)
 
 ## Windowsへの導入
 

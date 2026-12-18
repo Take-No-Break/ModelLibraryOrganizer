@@ -1,10 +1,10 @@
 # Model Library Organizer
 
-**Windows · v1.0.0 · MIT license**
+**Windows · v1.0.48 · MIT license**
 
 **English** · [日本語](README.JP.md) · [简体中文](README.ZH.md)
 
-[Download for Windows](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.0) · [Interface preview](#organize-a-model-library) · [Report an issue](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
+[Download for Windows](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.48) · [Interface preview](#organize-a-model-library) · [Report an issue](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
 
 Browse your downloaded LoRA and checkpoint models, see available preview images, and retrieve published trigger words and descriptions through public APIs without opening each source website. Model Library Organizer also identifies and organizes files, creates model source notes, prepares Image to Text workflows, and edits training captions and tags.
 
@@ -19,16 +19,24 @@ Browse your downloaded LoRA and checkpoint models, see available preview images,
 | [Image model lookup](#find-models-used-in-an-image) | Match supported generation metadata against scanned files; images without metadata cannot identify models. |
 | [Compatibility](#compatibility) | Compare LoRA → Checkpoint or Checkpoint → LoRA using base model families; save manual pair assessments. |
 | [Source TXT](#model-source-txt) | Create readable model information files with available trigger words, source, model type, base model family and hash; choose optional fields or update existing generated notes with backups. |
+| [Workflow Studio](#workflow-studio) | Preview ComfyUI graphs, check dependencies and build generation plans for a local ComfyUI. |
 | [Image to Text](#image-to-text) | Export Combined or Expanded ComfyUI workflows, install/update required custom nodes, or run against a local ComfyUI server. |
 | [Edit Text](#edit-text) | Inspect image/TXT pairs or standalone TXT; edit individual captions or bulk prepend, append, remove, replace and wrap text. |
 | [Tag editor](#tag-editor) | Browse image thumbnails and compact tags; search, filter, sort tag counts, select tags, insert/remove tags in bulk and save reviewed edits. |
 | [Results and recovery](#results-history-and-restore) | Review saved operation results, detect duplicates by SHA-256, inspect move history, restore eligible changes and repair supported workflow references. |
 
-**LoRA / Checkpoint training preparation:** Image to Text, Edit Text and Tag editor prepare and edit dataset captions. Source TXT documents downloaded models. The app prepares training data; it does not train LoRA/Embedding models or generate images itself.
+**LoRA / Checkpoint training preparation:** Image to Text, Edit Text and Tag editor prepare and edit dataset captions. Source TXT documents downloaded models. The app prepares training data. For image generation, it sends plans to your local ComfyUI.
 
 Attach the [AI usage guide](docs/AI-GUIDE.md) to your AI chat and tell it your MLO version, interface language and goal. [Download Markdown](https://raw.githubusercontent.com/Take-No-Break/ModelLibraryOrganizer/main/docs/AI-GUIDE.md) · [Complete control reference](docs/CONTROLS.md).
 
-The Windows download above is the public v1.0.0 release. If your desktop build has **Image Generation / 画像生成**, see [Workflow Studio](docs/AI-GUIDE.md#workflow-studio-desktop-builds) for editing nodes, saving JSON and following the local generation queue.
+## Workflow Studio
+
+1. Open **Image Generation → Studio settings**. Choose the local ComfyUI URL and the folders for workflows, models, and outputs. Use **Test connection**.
+2. Open a ComfyUI JSON or use **Create workflow…**. A fresh installation starts with an empty list.
+3. Use **Required nodes and models…** to find missing nodes and check known model loaders against the active ComfyUI. The Organizer nodes can be installed from Studio settings.
+4. Save a **ComfyUI workflow JSON** for the ComfyUI canvas, an **MLO generation plan JSON** for the generation queue, or an **analysis report JSON** to reopen reviewed captions.
+
+[Detailed setup and AI guide](docs/AI-GUIDE.md#workflow-studio)
 
 ## Install on Windows
 

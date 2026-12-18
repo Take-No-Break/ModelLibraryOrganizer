@@ -38,7 +38,9 @@ def find_running(configured,stop):
     return found
 
 def build_ui_workflow(images,model_path,thresholds,device='auto'):
-    keys=['general','character','style','copyright','meta','rating']
+    from comfy_bridge import OrganizerPixAICaptionBatch
+    keys=[key.removesuffix('_threshold') for key in OrganizerPixAICaptionBatch.INPUT_TYPES()['required']
+          if key.endswith('_threshold')]
     values=[json.dumps(images,ensure_ascii=False,indent=2),model_path,device]+[float(thresholds[k]) for k in keys]
     if any(not 0<=v<=1 for v in values[3:]):raise ValueError('Thresholds must be between 0 and 1.')
     return {'last_node_id':3,'last_link_id':1,'nodes':[

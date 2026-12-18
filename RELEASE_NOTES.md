@@ -1,3 +1,11 @@
+# v1.0.48
+
+- Workflow Studio starts with an empty workflow catalog. Open a ComfyUI JSON, choose a workflow folder, or create a comparison or analysis draft on demand.
+- Configure the local ComfyUI connection, workflow and model locations, launcher, and output folder in Studio settings.
+- Compare required nodes and supported loader model choices against the connected ComfyUI. Install the Organizer nodes from Studio settings when needed.
+- Workflow Studio labels distinguish ComfyUI workflow JSON, ComfyUI API JSON, MLO generation plans, and analysis reports.
+- The Windows package includes install and uninstall commands. ComfyUI, model weights, and third-party node packs are installed separately.
+
 # v1.0.0
 
 First public 1.0.0 release of Model Library Organizer, following development previews.

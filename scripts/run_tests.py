@@ -10,6 +10,7 @@ def main():
  MODULES.append('test_library_models')
  MODULES.append('test_final_review')
  MODULES.append('test_popup_size')
+ MODULES.append('test_studio_portable')
  for module in MODULES:
   run=subprocess.run([sys.executable,'-X','utf8','-m','unittest','-q',module],cwd=ROOT,env=ENV,capture_output=True,text=True,encoding='utf-8')
   print(module+(': PASS' if run.returncode==0 else ': FAIL'),flush=True)

@@ -7,6 +7,9 @@ import threading
 import traceback
 import webbrowser
 from pathlib import Path
+if __name__ == '__main__' and sys.argv[1:2] == ['--continuous-generation']:
+    from continuous_generation import main as run_continuous_generation
+    raise SystemExit(run_continuous_generation(sys.argv[2:]))
 import tkinter as tk
 from i18n import ttk, filedialog, messagebox, simpledialog, LocalizedText, LocalizedToplevel, ChoiceVar, StatusVar, Tooltip, tr, set_language
 from core import Engine, Cancelled, CATEGORIES, atomic_json, read_json
@@ -23,10 +26,12 @@ from caption_ui import CaptionUI
 from restore_ui import RestoreUI
 from result_ui import ResultUI
 from tag_editor_ui import TagEditorUI
+from checkpoint_comparison_ui import CheckpointComparisonUI
 import network
 import library_ui
+from destination_edit import manual_destination
 
-class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,TagEditorUI):
+class App(CheckpointComparisonUI,Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,TagEditorUI):
     def __init__(self,root,data=DATA):
         self.root=root;self.engine=Engine(data);self.rows=[];self.events=queue.Queue();self.stop=threading.Event();self.busy=False
         seed=read_json(Path(getattr(sys,'_MEIPASS',Path(__file__).parent))/'seed_registry.json',{})
@@ -74,6 +79,11 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
                     if key!='tag_ranking':notebook.add(host,text=tr(label))
                     self.pages[key]=host.body;self.page_hosts[key]=host
                     self.page_notebooks[key]=(parent,notebook)
+        parent,notebook=self.page_notebooks['preview']
+        comparison=ScrollablePage(notebook,fit_width=True)
+        notebook.add(comparison,text=tr('チェックポイント比較'))
+        self.pages['comparison']=comparison.body;self.page_hosts['comparison']=comparison
+        self.page_notebooks['comparison']=(parent,notebook)
         outer=self.pages['models']
         fields=ttk.Frame(outer);fields.pack(fill='x');fields.columnconfigure(1,weight=1)
         self.scan_dir=tk.StringVar(value=self.settings.get('scan_root',''))
@@ -99,6 +109,8 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
         self.add_sources_ui(self.pages['tools'])
         ttk.Label(outer,text='移動やリンク追加の提案がある場合だけ、変更内容を確認する画面が開きます。').pack(anchor='w',pady=4)
         actions=ControlFlow(outer);actions.pack(fill='x',pady=(0,8))
+        from ai_help_ui import add_ai_help
+        add_ai_help(actions,'Models / Organization',side='left')
         for label,fn in [('保存先・リンクを変更…',self.edit),('プレビュー',self.preview),('新規・変更分を調査',lambda:self.scan(True)),('調査履歴リセット',self.reset_scan)]:
             ttk.Button(actions,text=label,command=fn).pack(side='left',padx=(0,5))
         self.filter=ChoiceVar(value='すべて');combo=ttk.Combobox(actions,textvariable=self.filter,values=['すべて','移動案のみ','要確認・エラー','判別できなかったモデル','承認','拒否'],state='readonly',width=16);combo.pack(side='right');combo.bind('<<ComboboxSelected>>',lambda _:self.render())
@@ -146,14 +158,22 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
         status_tip=Tooltip(self.operation_status,self.status.get());self.operation_status.bind('<Enter>',lambda _:setattr(status_tip,'text',self.status.get()),add='+')
         self.init_panels()
         self.init_captions()
+        self.init_checkpoint_comparison()
         self.init_tag_editor()
+        from generation_workflow_ui import GenerationWorkflowTab
+        workflow_page=ttk.Frame(self.tabs)
+        self.tabs.insert(3,workflow_page,text=tr('生成ワークフロー'))
+        self.pages['generation_workflow']=self.page_hosts['generation_workflow']=workflow_page
+        self.generation_workflow=GenerationWorkflowTab(self,workflow_page)
+        from studio_ui import Studio
+        self.studio=Studio(self)
         import library_ui
         library_ui.init(self)
         self.install_interactions()
         self.setup_support(shell)
         self.init_restore()
         self.init_results()
-        self.help_center();self.select_page(self.pages['models']);recolor_existing(root)
+        self.help_center();self.select_page(self.pages['studio' if '--studio' in sys.argv else 'models']);recolor_existing(root)
         self.tabs.bind('<<NotebookTabChanged>>',self.reset_model_filter)
         root.after(100,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
 
@@ -250,11 +270,11 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
             f=self.filter.get()
             if f=='移動案のみ' and (not r['destination'] or r['decision']=='変更なし'):continue
             from features import identification_status
-            if f=='要確認・エラー' and identification_status(r) in ['配布元照合済み','確認済み分類ルール']:continue
+            if f=='要確認・エラー' and not r.get('blocked') and r.get('destination') and identification_status(r) in ['配布元照合済み','確認済み分類ルール']:continue
             if f=='判別できなかったモデル' and identification_status(r)!='判別できなかったモデル':continue
             if f in ['承認','拒否'] and r['decision']!=f:continue
             tag='error' if r['blocked'] else 'approved' if r['decision']=='承認' else 'keep' if r['decision']=='変更なし' else ''
-            self.table.insert('', 'end',iid=str(i),values=(r['decision'],Path(r['source']).name+(' [フォルダー]' if r['bundle'] else ''),r['kind'],r['family'],r['confidence'],self.short_path(r['source'],self.scan_dir.get()),self.short_path(r['destination'],self.target_dir.get()) or '保存先を選択してください'),tags=(tag,))
+            self.table.insert('', 'end',iid=str(i),values=(r['decision'],Path(r['source']).name+(' [フォルダー]' if r['bundle'] else ''),r['kind'],r['family'],r['confidence'],self.short_path(r['source'],self.scan_dir.get()),self.short_path(r['destination'],self.target_dir.get()) or tr('保存先未設定（行をダブルクリック）')),tags=(tag,))
         for i in selected:
             if self.table.exists(i):self.table.selection_add(i)
     def details(self,*_):
@@ -275,10 +295,13 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
         rows=self.selected()
         if len(rows)!=1:messagebox.showinfo('選択','編集する項目を1つ選択してください。');return
         r=rows[0]
-        if r['blocked'] or r['decision']=='実行済み':messagebox.showinfo('編集不可','エラー項目／実行済み項目は再調査してください。');return
+        if r['decision']=='実行済み':messagebox.showinfo('編集不可','実行済み項目は再調査してください。');return
         win=LocalizedToplevel(self.root);win.title('移動先を選択');win.geometry('830x470');win.transient(self.root);win.grab_set()
         panel=ttk.Frame(win,padding=18);panel.pack(fill='both',expand=True)
         ttk.Label(panel,text=Path(r['source']).name,wraplength=780).pack(anchor='w')
+        if r.get('blocked'):
+            ttk.Label(panel,text=tr('調査エラー: ')+r.get('evidence','')+'\n'+
+                      tr('保存先を手動設定できます。ファイルの安全性を確認してから移動案に戻します。'),wraplength=780).pack(anchor='w',pady=5)
         dest=tk.StringVar(value=str(Path(r['destination']).parent) if r['destination'] else self.scan_target)
         ttk.Label(panel,text='保存先フォルダー（models内。未作成のフォルダー名も入力可能）').pack(anchor='w',pady=(15,2))
         ttk.Entry(panel,textvariable=dest).pack(fill='x')
@@ -295,28 +318,22 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
         url=tk.StringVar(value=r['url']);ttk.Entry(panel,textvariable=url).pack(fill='x')
         def save():
             try:
-                root=Path(self.scan_target);d=Path(dest.get()).resolve()/Path(r['source']).name
-                if not d.is_relative_to(root) or d==root:raise ValueError('保存先はmodels内を指定してください')
-                hs=[]
-                for val in links.get().split(';'):
-                    if val.strip():
-                        h=(root/val.strip()/Path(r['source']).name).resolve()
-                        if not h.is_relative_to(root):raise ValueError('リンク先はmodels内を指定してください')
-                        hs.append(str(h))
-                if r['bundle'] and hs:raise ValueError('フォルダーのハードリンクは作成できません')
-                if d.exists() and d!=Path(r['source']):raise ValueError('保存先は既に存在します')
-                if url.get() and not url.get().startswith(('https://','http://')):raise ValueError('配布元URLはhttps:// または http://で入力してください')
-                if url.get()!=r['url']:r['evidence']+=' / 配布元URLはユーザー指定（未照合）';r['confidence']='ユーザー指定'
-                r['url']=url.get()
-                r.update(destination=str(d),links=hs,kind=d.relative_to(root).parts[0],decision='保留' if d!=Path(r['source']) or hs else '変更なし')
+                r.update(manual_destination(r,self.scan_target,dest.get(),kind.get(),links.get().split(';'),url.get()))
                 self.render();self.details();win.destroy();self.root.after(100,lambda:self.review_moves(rows=[r]))
             except Exception as e:messagebox.showerror('保存先の確認',str(e),parent=win)
         ttk.Button(panel,text='この保存先に設定（まだ移動しません）',command=save).pack(anchor='e',pady=15)
+        from display import center_popup
+        center_popup(win,self.root)
     def apply(self):
         if not self.ready():return
         if not hasattr(self,'scan_target') or str(Path(self.target_dir.get()).resolve())!=self.scan_target:messagebox.showerror('再調査が必要です','整理先を変更した場合は、もう一度調査してください。');return
         approved=[r for r in self.rows if r['decision']=='承認']
-        if not approved:messagebox.showinfo('移動対象なし','確認画面で「はい」を選んだ移動案はありません。');return
+        if not approved:
+            incomplete=[r for r in (self.selected() or self.rows) if r.get('blocked') or not r.get('destination')]
+            if incomplete:
+                messagebox.showinfo('保存先の設定が必要です','保存先未設定またはエラーの行があります。行を1つ選択し、「保存先・リンクを変更…」またはダブルクリックで保存先を設定してください。',parent=self.root)
+            else:messagebox.showinfo('移動対象なし','確認画面で「はい」を選んだ移動案はありません。')
+            return
         if not self.confirm_move_warning():return
         preview='\n\n'.join(f"{r['source']}\n → {r['destination']}" for r in approved[:5])
         if not messagebox.askyesno('移動の最終確認',f'{len(approved)}項目を移動します。必要なフォルダーと配布元TXTも作成します。\n\n{preview}\n\n履歴から元に戻せます。実行しますか？'):return
@@ -348,6 +365,7 @@ class App(Panels,CaptionUI,DatasetEditor,SupportUI,FeatureUI,RestoreUI,ResultUI,
         if self.busy:messagebox.showinfo('処理中','処理の完了を待ってください。調査は「調査を停止」で中止できます。');return
         if hasattr(self,'editor_guard') and not self.editor_guard():return
         if hasattr(self,'tag_guard') and not self.tag_guard():return
+        if not self.workflow_document.guard():return
         self.save_training_settings()
         scale=max(1,self.root.winfo_fpixels('1i')/96)
         self.preferences['window_size']=[round(self.root.winfo_width()/scale),round(self.root.winfo_height()/scale)];self.save_preferences()
@@ -360,7 +378,9 @@ def main():
     root=tk.Tk();app=App(root)
     app.table.bind('<Control-a>',lambda e:app.table.selection_set(app.table.get_children()))
     if '--smoke-test' in sys.argv:
-        root.update();root.after(300,root.destroy)
+        app.select_page(app.studio.page)
+        root.update()
+        root.after(300,app.close)
     root.mainloop()
 
 if __name__=='__main__':main()

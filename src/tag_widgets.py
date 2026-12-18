@@ -38,10 +38,11 @@ def draw_chip(canvas,item,x0=0,y0=0,remove=False,selected=False):
  if remove:canvas.create_text(x+w-6*scale,y+h/2,text='×',font=f,fill=theme.RED)
  return (x,y,x+w,y+h)
 
-def chip_flow(canvas,items,click,remove=None,context=None,selected=None):
+def chip_flow(canvas,items,click,remove=None,context=None,selected=None,by_index=False):
  canvas.delete('all');scale,_=metrics(canvas);width=max(120,canvas.winfo_width());pad=4*scale
  layouts,height=layout_chips(canvas,items,width-pad*2,bool(remove));hits=[]
- for item in layouts:hits.append((draw_chip(canvas,item,pad,pad,bool(remove),item[0]==selected),item[0]))
+ for index,item in enumerate(layouts):
+  hits.append((draw_chip(canvas,item,pad,pad,bool(remove),item[0]==selected),index if by_index else item[0]))
  canvas._chip_hits=hits;canvas._chip_click=click;canvas._chip_remove=remove;canvas._chip_context=context
  if not getattr(canvas,'_chip_events_installed',False):
   def handle(event):

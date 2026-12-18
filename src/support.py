@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from urllib.parse import urlparse
 from core import atomic_json,read_json
 from network import request_json,diagnostics
-VERSION='1.0.0'
+VERSION='1.0.48'
 
 def valid_repo(repo):
     repo=repo.strip()
@@ -29,7 +29,7 @@ def check_release(repo):
     return {'current':VERSION,'latest':version,'newer':newer,'url':url,'notes':str(data.get('body') or '')[:16000]}
 
 def load_publisher(data_dir):
-    base=Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
+    base=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parents[1]))
     defaults=read_json(base/'publisher.json',{}) or {}
     overrides=read_json(Path(data_dir)/'publisher-settings.json',{}) or {}
     return {**defaults,**overrides}

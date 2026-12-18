@@ -10,6 +10,9 @@ class CaptionUI:
  def init_captions(self):
   self.training_settings=read_json(self.engine.data/'training-settings.json',{}) or {};self.init_text_editor()
   page=self.pages['captions']
+  from ai_help_ui import add_ai_help
+  help_bar=ttk.Frame(page);help_bar.pack(fill='x')
+  add_ai_help(help_bar,'Training data / Image to Text')
   import i18n
   from caption_labels import labels
   explanation,connection_label,location_label=labels(i18n.LANG)

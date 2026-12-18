@@ -1,10 +1,10 @@
 # Model Library Organizer
 
-**Windows · v1.0.0 · MIT 许可证**
+**Windows · v1.0.48 · MIT 许可证**
 
 [English](README.md) · [日本語](README.JP.md) · **简体中文**
 
-[下载 Windows 版](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.0) · [界面预览](#整理模型库) · [报告问题](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
+[下载 Windows 版](https://github.com/Take-No-Break/ModelLibraryOrganizer/releases/tag/v1.0.48) · [界面预览](#整理模型库) · [报告问题](https://github.com/Take-No-Break/ModelLibraryOrganizer/issues)
 
 浏览已下载的 LoRA 和检查点模型，在应用内查看预览图片，以及通过公开 API 获取的触发词和描述，无需逐个打开来源网站。Model Library Organizer 还可以识别和整理文件、创建模型来源 TXT、准备 Image to Text 工作流，以及编辑训练用文本和标签。
 
@@ -19,16 +19,24 @@
 | [图片模型查询](#查找图片使用的模型) | 将受支持生成元数据与已扫描文件匹配；无元数据的图片不能识别模型。 |
 | [兼容性](#兼容性) | 按基础模型系列比较 LoRA → Checkpoint 或 Checkpoint → LoRA；保存组合的手动评价。 |
 | [来源 TXT](#模型来源-txt) | 保存可用触发词、来源、类型、家族和哈希；选择附加字段，或备份后更新已有说明文件。 |
+| [Workflow Studio](#workflow-studio) | 预览 ComfyUI 工作流，检查节点与模型，创建本地 ComfyUI 生成计划。 |
 | [Image to Text](#image-to-text) | 导出一体式或分解式 ComfyUI 工作流，安装或更新所需自定义节点，也可提交给本地 ComfyUI 执行。 |
 | [Edit Text](#edit-text) | 查看图片与 TXT 配对或独立 TXT，单独编辑，批量前置、追加、删除、替换和包裹文本。 |
 | [Tag editor](#tag-editor) | 浏览缩略图和紧凑标签，搜索、筛选、按出现次数排序，批量插入或删除标签，审核后保存。 |
 | [结果与恢复](#结果历史与恢复) | 查看操作结果，按 SHA-256 检测重复文件，查看移动历史，恢复符合条件的操作，修复支持的工作流引用。 |
 
-**LoRA / Checkpoint 训练准备：** Image to Text、Edit Text 和 Tag editor 用于创建和编辑数据集文本；来源 TXT 用于记录下载模型的信息。本应用用于准备训练数据，不直接训练 LoRA 或 Embedding，也不生成图片。
+**LoRA / Checkpoint 训练准备：** Image to Text、Edit Text 和 Tag editor 用于创建和编辑数据集文本；来源 TXT 用于记录下载模型的信息。本应用可准备训练数据，并将生成计划提交给本地 ComfyUI。
 
 将 [AI 使用指南](docs/AI-GUIDE.md) 附加到 AI 聊天中，并告诉它 MLO 的版本、界面语言和操作目标。[完整操作参考](docs/CONTROLS.md)。
 
-顶部 Windows 下载为公开版 v1.0.0。如果你的桌面版本中有 **画像生成** 标签，请参阅 [Workflow Studio 指南](docs/AI-GUIDE.md#workflow-studio-desktop-builds)，了解节点内编辑、JSON 保存和本地生成队列。
+## Workflow Studio
+
+1. 打开 **图像生成 → 工作室设置**，配置本地 ComfyUI 网址、工作流、模型和输出文件夹，再测试连接。
+2. 打开 ComfyUI JSON，或选择**创建工作流…**。首次运行时列表为空。
+3. 点击**所需节点和模型…**，检查当前 ComfyUI 已注册的节点和已知加载器的模型选项。工作室设置可安装 Organizer 节点。
+4. 将 **ComfyUI 工作流 JSON** 导入 ComfyUI，将 **MLO 生成计划 JSON** 加载到生成队列，或保存**分析报告 JSON**，以便重新打开已经审阅的说明文字。
+
+[详细设置和 AI 指南](docs/AI-GUIDE.md#workflow-studio)
 
 ## Windows 安装
 

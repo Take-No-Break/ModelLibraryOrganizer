@@ -29,7 +29,7 @@ class ComfyClient:
   info=self.request('/object_info/'+NODE)
   if NODE not in info:raise ValueError('Organizer bridge node missing. Install the bundled node and restart ComfyUI.')
   return info
- def ensure(self,launcher='',auto_start=False,stop=None,status=lambda x:None):
+ def ensure(self,launcher='',auto_start=False,stop=None,status=lambda x:None,require_caption_node=True):
   try:self.request('/system_stats',timeout=2)
   except (OSError,RuntimeError):
    if not auto_start:raise RuntimeError('ComfyUI is not running at '+self.url+'. Start ComfyUI or enable auto-start.')
@@ -46,7 +46,7 @@ class ComfyClient:
     try:self.request('/system_stats',timeout=1);break
     except (OSError,RuntimeError):time.sleep(1)
    else:raise RuntimeError('ComfyUI did not become ready. If the desktop launcher opened, start the installation there and check its port.')
-  return self.check()
+  return self.check() if require_caption_node else None
  def run(self,prompt,stop,status=lambda x:None,on_queued=lambda x:None,progress=None):
   client_id=str(uuid.uuid4());socket=None
   if progress is not None:

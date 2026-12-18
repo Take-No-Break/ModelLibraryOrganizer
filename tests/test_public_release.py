@@ -64,7 +64,9 @@ class ReleaseTests(unittest.TestCase):
    root=tk.Tk();root.withdraw()
    try:
     app=App(root,Path(folder));root.update()
-    self.assertEqual(len(app.tabs.tabs()),8)
+    self.assertEqual(len(app.tabs.tabs()),10)
+    self.assertIn(str(app.studio.page),app.tabs.tabs())
+    self.assertIn(str(app.pages['generation_workflow']),app.tabs.tabs())
     app.select_page(app.pages['preview']);self.assertEqual(app.current_page(),str(app.pages['preview']))
     app.select_page(app.pages['texts']);self.assertEqual(app.current_page(),str(app.pages['texts']))
     self.assertEqual(app.tabs.tab(app.page_hosts['help'],'text'),'About')

@@ -10,8 +10,8 @@ Attach this Markdown file or paste it into your AI chat. Add your MLO version, i
 
 | What the user sees | Where to begin |
 | --- | --- |
-| Public Windows release v1.0.0 | Use the illustrated README and the [control reference](CONTROLS.md). |
-| A desktop build with the Image Generation tab and a workflow catalog | Use the Workflow Studio instructions below. Confirm labels against the screen because parts of Studio still appear in Japanese. |
+| Windows v1.0.48 and newer, with the Image Generation tab | Use the Workflow Studio instructions below. New installations start with an empty catalog. |
+| Windows v1.0.0 | Use the illustrated README and the [control reference](CONTROLS.md) for the original features. |
 | Generation Workflow / 生成ワークフロー | This is MLO's generation queue and plan editor. Use the plan-specific AI guide in that tab when authoring a plan JSON. |
 | Training data → Image to Text | Creates captions or tags from images. Choose this for dataset TXT, even if Workflow Studio also offers image analysis. |
 
@@ -31,21 +31,21 @@ Ask for only the information needed. For a UI issue, request the version, tab, b
 3. For the MLO run option, use **Run in ComfyUI and save image hardlinks + TXT**. The result goes to the adapter subfolder of the image folder. The hardlinks and images must be on the same drive. Existing TXT files are skipped. To build a workflow for use in ComfyUI, use **Save ComfyUI workflow template**, then load the workflow in ComfyUI. The node ZIP contains the implementation and is installed separately.
 4. Use **Edit Text** for individual captions and batch text operations. Use **Tag editor** for thumbnail browsing, tag changes, and bulk edits. Verify the selected scope, review the proposed changes, and save. A tag count shows occurrences among caption files. Use the backup/undo controls to recover eligible TXT edits.
 
-## Workflow Studio desktop builds
+## Workflow Studio
 
 ### Adjust a workflow preview
 
-1. Open **Image Generation / 画像生成** and choose a built-in comparison, **フォルダ解析 → 一括生成**, or a saved Image to Text workflow.
-2. Single-click a supported node for fields inside the node. Double-click or use **設定を編集…** for the full settings. For the saved PixAI Combined workflow, **画像解析の設定** opens the model, image folder, and threshold settings. Some custom or imported nodes support inspection only.
-3. Use **JSON 保存** to save an editable ComfyUI workflow. Save edited imported workflows under a new name. Use **生成計画 JSON 保存…** for a built-in MLO generation queue plan. A ComfyUI workflow graph, a ComfyUI API prompt, a caption report, and an MLO plan have different structures.
-4. Ask for the intended runtime, installed checkpoint and LoRA paths, and output folder before building a generation plan. If the user wants images generated, review the plan and use **▶ 生成開始** for a supported recipe. **生成状況** shows progress and completed image timing when available.
+1. Open **Image Generation / 画像生成 → Studio settings / Studio の設定**. Set the local ComfyUI URL, its folder or custom_nodes folder, the models and output locations, and the workflow folder if you have one. Checkpoints and LoRAs can use separate folders. Use **Test connection**. Register shared model paths in ComfyUI too. [ComfyUI model-path example](https://github.com/Comfy-Org/ComfyUI/blob/master/extra_model_paths.yaml.example)
+2. Use **Open JSON…** to view a ComfyUI graph or API JSON, or **Create workflow…** to start a comparison or folder analysis. Click a supported node for fields inside the preview. Double-click or use **Edit settings…** for the full settings. Imported graphs are inspected and saved as copies. API JSON is previewed and copied in its original format.
+3. Open **Required nodes and models…**. It lists graph node types even before connecting, and marks registered and missing nodes after checking the local server. Known loader model names are compared against its available choices. For Organizer nodes, use **Install Organizer nodes…** in Studio settings and restart ComfyUI. Consult ComfyUI Manager or the workflow's source for other missing nodes.
+4. Use **Save ComfyUI workflow JSON…** for the ComfyUI canvas, **Save MLO generation plan JSON…** for the MLO queue, and **Save analysis report JSON…** to reopen reviewed captions. Use **Start generation** after checking the plan. **Generation status** shows progress and per-image timing when available.
 
 ### Analyze a folder before generating images
 
-1. Open **フォルダ解析 → 一括生成** and choose the reference folder and caption model. Run **解析のみ実行** and review or edit the generated positive prompts.
-2. In **モデルと生成条件**, select the generation checkpoint, optional LoRA, and common parameters. The caption model and generation model are separate.
-3. Set the local ComfyUI address and its actual output directory in **ComfyUI 接続・保存先**. The desktop build can open the local browser UI, start a configured desktop launcher, or submit in the background. Check dependencies for the selected ComfyUI instance.
-4. Save the generation plan or send it to the queue. For a small test, use a temporary output folder configured on that ComfyUI instance. The Studio can keep running generation jobs in the background.
+1. Under **Create workflow…**, select **Folder analysis → batch generation**. Choose the image folder, caption adapter and the installed model folder. Install the Organizer nodes and the adapter's dependencies in the ComfyUI environment.
+2. Run **Run image analysis**, then review or edit the generated positive prompts. The analysis report can be saved and reopened. The ComfyUI workflow JSON from this editor runs analysis. The reviewed captions are carried into the MLO generation plan.
+3. Under **Models and generation settings**, select the generation checkpoint, optional LoRA, and shared parameters. Set the local URL and actual ComfyUI output folder under **ComfyUI connection and output**.
+4. Save the MLO generation plan or send it to the queue. MLO can open the browser UI, launch a configured ComfyUI Desktop executable, or run in the background.
 
 ## AI-generated plans and troubleshooting
 

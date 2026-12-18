@@ -44,6 +44,10 @@ class Panels(Gallery):
         self.init_gallery()
         self.init_compatibility()
         ttk.Button(self.pages['results'],text='識別結果',command=self.identification_report).pack(anchor='w')
+        from workflow_text_editor import WorkflowDocument, WorkflowEditor, TAB_TITLE
+        self.workflow_document=WorkflowDocument(self.root)
+        self.workflow_text=WorkflowEditor(tabs,self.workflow_document)
+        tabs.add(self.workflow_text,text=tr(TAB_TITLE))
     def show_preview(self,value):
         image,row,info=value
         self.display_gallery(row,info,image)

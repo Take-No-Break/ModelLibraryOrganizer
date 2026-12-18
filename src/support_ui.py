@@ -35,14 +35,14 @@ class SupportUI:
  def change_appearance(self,event=None):
     old=self.preferences.get('theme','classic')
     mode='classic' if self.appearance.get()=='Classic' else 'dark'
-    if not self.ready() or not self.editor_guard() or not self.tag_guard():
+    if not self.ready() or not self.editor_guard() or not self.tag_guard() or not self.workflow_document.guard():
         self.appearance.set('Classic' if old=='classic' else 'Dark');return
     self.preferences['theme']=mode;self.preferences.pop('theme_color',None);self.save_preferences()
     self.change_language()
  def save_preferences(self):atomic_json(self.engine.data/'preferences.json',self.preferences)
  def change_language(self,event=None):
     code=next(k for k,v in i18n.LANGS.items() if v==self.language.get())
-    if not self.ready() or not self.editor_guard() or not self.tag_guard():self.language.set(i18n.LANGS[i18n.LANG]);return
+    if not self.ready() or not self.editor_guard() or not self.tag_guard() or not self.workflow_document.guard():self.language.set(i18n.LANGS[i18n.LANG]);return
     root=self.root;data=self.engine.data;geometry=root.geometry()
     page=next((k for k,v in self.pages.items() if str(v)==self.current_page()),'models')
     rows=self.rows;dataset=self.dataset_rows;dataset_path=self.dataset_path.get()

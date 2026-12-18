@@ -1,5 +1,7 @@
 # Complete control reference
 
+For configuring a new PC, importing JSON, or checking required nodes and models in **Workflow Studio**, see the [Workflow Studio steps](AI-GUIDE.md#workflow-studio). The Studio opens ComfyUI workflow/API JSON, MLO generation plan JSON, and analysis report JSON through their respective controls.
+
 Model Library Organizer **1.0.0**. [Return to the illustrated README](../README.md).
 
 This guide describes the visible controls and dialogs, including what they change on disk. Button translations can differ; English names identify the equivalent action. AI assistants can follow these headings to explain a specific task. Do not infer that a proposed move, exported workflow or pending edit has already executed.

@@ -53,6 +53,8 @@ def build_help(app):
  ttk.Checkbutton(page,text='起動時に更新を確認（任意）',variable=auto,command=auto_change).pack(anchor='w',pady=4)
  controls=ControlFlow(page);controls.pack(fill='x',pady=8)
  for label,fn in [('GitHub repository',app.open_repository),('Discord support',app.open_support),('更新を確認',app.check_updates),('更新・サポート設定',app.publisher_settings)]:ttk.Button(controls,text=label,command=fn).pack(side='left',padx=3)
+ from ai_help_ui import add_ai_help
+ add_ai_help(controls,'Model Library Organizer',side='left')
  page=app.pages['howto']
  for child in page.winfo_children():child.destroy()
  tabs=ttk.Notebook(page);tabs.pack(fill='both',expand=True)
@@ -62,6 +64,13 @@ def build_help(app):
   frame=ttk.Frame(tabs,padding=8);tabs.add(frame,text=title)
   extra=ADDITIONS.get(i18n.LANG,ADDITIONS['en'])[index]
   text_panel(frame,body+'\n\n'+extra)
+ studio=ttk.Frame(tabs,padding=8);tabs.add(studio,text='Workflow Studio')
+ add_ai_help(studio,'Workflow Studio')
+ from i18n import tr
+ text_panel(studio,tr('1. Studio の設定で ComfyUI の URL とフォルダーを設定します。')+'\n'
+            +tr('2. ComfyUI の JSON を開くか、ワークフローを作成します。')+'\n'
+            +tr('3. 必要なノードとモデルを接続先の ComfyUI で照合します。')+'\n'
+            +tr('4. JSON を保存する際は、ComfyUI 用か MLO 用かをボタン名で確認します。'))
 
 def diagnostics_page(app,report):
  win=app.open_panel('results','通信診断・サポートログ')
